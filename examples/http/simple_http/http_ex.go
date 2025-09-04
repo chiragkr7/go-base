@@ -57,7 +57,7 @@ func main() {
 		http.WithVersion("v1.0.0"),
 		http.WithCustomHostPort("0.0.0.0", "4444"),
 		http.WithCustomLogger(logger),
-		http.WithDefaultTransportOptions(http.WithErrorEncoder(errEncoder)),
+		http.WithTransportOption(http.WithErrorEncoder(errEncoder)),
 		http.WithFilters(func(handler net_http.Handler) net_http.Handler {
 			return net_http.HandlerFunc(func(rw net_http.ResponseWriter, r *net_http.Request) {
 				r.Header.Add("handlers-in-order-h1", "h1")
